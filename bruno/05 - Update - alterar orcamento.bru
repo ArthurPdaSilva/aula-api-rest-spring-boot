@@ -1,0 +1,19 @@
+meta {
+  name: 05 - Update - alterar orcamento
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/orcamentos/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {"cliente": "Maria", "produtoId": 2, "largura": 1.00, "altura": 1.00}
+}
+
+assert {
+  res.status: eq 200
+}

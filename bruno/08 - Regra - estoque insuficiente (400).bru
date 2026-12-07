@@ -1,0 +1,19 @@
+meta {
+  name: 08 - Regra - estoque insuficiente (400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/orcamentos
+  body: json
+  auth: none
+}
+
+body:json {
+  {"cliente": "João", "produtoId": 3, "largura": 1.50, "altura": 1.50}
+}
+
+assert {
+  res.status: eq 400
+}

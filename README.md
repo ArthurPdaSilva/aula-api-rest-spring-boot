@@ -42,7 +42,7 @@ mvn spring-boot:run       # sobe a API
 
 - API: http://localhost:8080
 - pgAdmin: http://localhost:5050 (servidor "Vidraçaria (aula)" já cadastrado; senha do banco: `vidracaria`)
-- Requisições de exemplo: `requisicoes.http`
+- Requisições da aula: coleção do [Bruno](https://www.usebruno.com/) na pasta `bruno/` (abrir a pasta no Bruno e escolher o ambiente `local`)
 
 As tabelas são recriadas a cada execução (`ddl-auto=create-drop`) e o `data.sql` carrega 3 produtos no estoque.
 O SQL gerado pelo Hibernate aparece no console (`spring.jpa.show-sql=true`).

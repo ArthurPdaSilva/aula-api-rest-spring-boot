@@ -1,0 +1,19 @@
+meta {
+  name: 03 - Read - listar orcamentos
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/orcamentos?cliente=maria
+  body: none
+  auth: none
+}
+
+params:query {
+  cliente: maria
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,15 @@
+meta {
+  name: 06 - Delete - excluir orcamento
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/orcamentos/1
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
