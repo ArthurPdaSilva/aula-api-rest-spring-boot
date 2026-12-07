@@ -1,0 +1,14 @@
+### Listar livros (200 OK)
+GET http://localhost:8080/livros
+
+### Cadastrar livro (201 Created)
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{"titulo": "Spring in Action", "isbn": "9780000000003", "anoPublicacao": 2022}
+
+### Cadastrar com ISBN repetido (400 Bad Request - regra do service)
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{"titulo": "Outro título", "isbn": "9780000000001", "anoPublicacao": 2024}
