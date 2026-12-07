@@ -1,6 +1,6 @@
 package br.edu.ifpb.vidracaria.service;
 
-import br.edu.ifpb.vidracaria.dto.NovoOrcamentoRequest;
+import br.edu.ifpb.vidracaria.dto.OrcamentoRequest;
 import br.edu.ifpb.vidracaria.model.Orcamento;
 import br.edu.ifpb.vidracaria.model.Produto;
 import br.edu.ifpb.vidracaria.repository.OrcamentoRepository;
@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 
 // Camada SERVICE: regras de negócio do orçamento. Não sabe nada de HTTP.
@@ -23,6 +24,7 @@ public class OrcamentoService {
         this.produtoService = produtoService;
     }
 
+    // READ (lista, com filtro opcional por cliente)
     public List<Orcamento> listar(String cliente) {
         if (cliente == null || cliente.isBlank()) {
             return repository.findAll();
@@ -30,7 +32,35 @@ public class OrcamentoService {
         return repository.findByClienteContainingIgnoreCase(cliente);
     }
 
-    public Orcamento criar(NovoOrcamentoRequest dados) {
+    // READ (um só)
+    public Orcamento buscar(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Orçamento não encontrado"));
+    }
+
+    // CREATE
+    public Orcamento criar(OrcamentoRequest dados) {
+        Orcamento orcamento = new Orcamento();
+        orcamento.setData(LocalDate.now());
+        preencher(orcamento, dados);
+        return repository.save(orcamento);
+    }
+
+    // UPDATE: recalcula o valor com as novas medidas/produto
+    public Orcamento atualizar(Long id, OrcamentoRequest dados) {
+        Orcamento orcamento = buscar(id);
+        preencher(orcamento, dados);
+        return repository.save(orcamento);
+    }
+
+    // DELETE
+    public void excluir(Long id) {
+        Orcamento orcamento = buscar(id);
+        repository.delete(orcamento);
+    }
+
+    // Regras de negócio usadas no CREATE e no UPDATE
+    private void preencher(Orcamento orcamento, OrcamentoRequest dados) {
         Produto produto = produtoService.buscar(dados.produtoId());
 
         // Regra 1: a área da peça é largura x altura
@@ -44,13 +74,10 @@ public class OrcamentoService {
         // Regra 3: valor = área x preço do metro quadrado
         BigDecimal valor = area.multiply(produto.getPrecoMetroQuadrado()).setScale(2, RoundingMode.HALF_UP);
 
-        Orcamento orcamento = new Orcamento();
         orcamento.setCliente(dados.cliente());
         orcamento.setProduto(produto);
         orcamento.setLargura(dados.largura());
         orcamento.setAltura(dados.altura());
         orcamento.setValorTotal(valor);
-        orcamento.setData(LocalDate.now());
-        return repository.save(orcamento);
     }
 }

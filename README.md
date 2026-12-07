@@ -12,6 +12,8 @@ Exemplo: uma **vidraçaria** que controla o **estoque** de vidros e gera **orça
 
 Regras de negócio (no `OrcamentoService`):
 
+Usadas no create e no update:
+
 1. área = largura × altura;
 2. não orça se a área for maior que o estoque do produto;
 3. valor total = área × preço do m².
@@ -58,10 +60,20 @@ O código das camadas é o mesmo nos dois bancos: só muda a configuração.
 
 ## Endpoints
 
+CRUD completo de orçamentos:
+
+| Operação | Método | URI | Resposta |
+|---|---|---|---|
+| Create | POST | `/orcamentos` | 201 com o orçamento calculado e header `Location` |
+| Read (lista) | GET | `/orcamentos?cliente=` | 200 (filtro opcional por cliente) |
+| Read (um) | GET | `/orcamentos/{id}` | 200, ou 404 se não existir |
+| Update | PUT | `/orcamentos/{id}` | 200 com o valor recalculado, ou 404 |
+| Delete | DELETE | `/orcamentos/{id}` | 204, ou 404 |
+
+Estoque:
+
 | Método | URI | Resposta |
 |---|---|---|
 | GET | `/produtos` | 200 com o estoque |
-| GET | `/orcamentos?cliente=` | 200 com os orçamentos (filtro opcional por cliente) |
-| POST | `/orcamentos` | 201 com o orçamento calculado e header `Location` |
-| POST | `/orcamentos` (sem estoque) | 400 com `{"erro": "..."}` |
-| POST | `/orcamentos` (produto inexistente) | 404 com `{"erro": "..."}` |
+
+Erros de regra de negócio (estoque insuficiente) retornam 400; produto ou orçamento inexistente retorna 404, sempre com `{"erro": "..."}`.
