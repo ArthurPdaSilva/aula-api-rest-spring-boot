@@ -1,0 +1,58 @@
+# Banco da aula: PostgreSQL + pgAdmin
+# Subir:  docker compose up -d
+# Parar:  docker compose down        (apagar os dados: docker compose down -v)
+services:
+  postgres:
+    image: postgres:17
+    container_name: biblioteca-postgres
+    environment:
+      POSTGRES_DB: biblioteca
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U biblioteca -d biblioteca"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: biblioteca-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: aula@biblioteca.dev
+      PGADMIN_DEFAULT_PASSWORD: biblioteca
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "5050:80"
+    configs:
+      - source: pgadmin-servers
+        target: /pgadmin4/servers.json
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+
+# Servidor já cadastrado no pgAdmin (sem precisar configurar na hora da aula)
+configs:
+  pgadmin-servers:
+    content: |
+      {
+        "Servers": {
+          "1": {
+            "Name": "Biblioteca (aula)",
+            "Group": "Servers",
+            "Host": "postgres",
+            "Port": 5432,
+            "MaintenanceDB": "biblioteca",
+            "Username": "biblioteca",
+            "SSLMode": "prefer"
+          }
+        }
+      }

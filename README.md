@@ -13,28 +13,35 @@ Exemplo: catálogo do acervo da biblioteca do campus (cadastrar e listar livros)
 | Service | `service/LivroService` | Regra de negócio: ISBN não pode repetir |
 | Controller | `controller/LivroController` | Endpoints HTTP em `/livros` |
 
-Fluxo: Cliente → Controller → Service → Repository → Banco (H2).
+Fluxo: Cliente → Controller → Service → Repository → Banco (PostgreSQL).
 As dependências entre as camadas são injetadas pelo construtor.
 
 ## Como rodar
 
-Requisitos: Java 21 e Maven.
+Requisitos: Java 21, Maven e Docker.
 
 ```bash
-mvn spring-boot:run
+docker compose up -d      # sobe o PostgreSQL e o pgAdmin
+mvn spring-boot:run       # sobe a API
 ```
 
 - API: http://localhost:8080/livros
-- Console do H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:biblioteca`, usuário `sa`, sem senha)
+- pgAdmin: http://localhost:5050 (servidor "Biblioteca (aula)" já cadastrado; senha do banco: `biblioteca`)
 - Requisições de exemplo: `requisicoes.http`
 
+A tabela é recriada a cada execução (`ddl-auto=create-drop`) e o `data.sql` carrega 2 livros.
 O SQL gerado pelo Hibernate aparece no console (`spring.jpa.show-sql=true`).
+
+Para parar: `docker compose down` (use `-v` para apagar também os dados).
 
 ## Testes
 
 ```bash
 mvn test
 ```
+
+Os testes usam H2 em memória, então rodam sem o Docker.
+O código das camadas é o mesmo nos dois bancos: só muda a configuração.
 
 ## Endpoints
 
