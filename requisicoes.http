@@ -1,14 +1,23 @@
-### Listar livros (200 OK)
-GET http://localhost:8080/livros
+### Listar o estoque (200 OK)
+GET http://localhost:8080/produtos
 
-### Cadastrar livro (201 Created)
-POST http://localhost:8080/livros
+### Criar orçamento: 1,20 m x 2,00 m de vidro temperado = 2,40 m² x R$ 180 = R$ 432,00 (201 Created)
+POST http://localhost:8080/orcamentos
 Content-Type: application/json
 
-{"titulo": "Spring in Action", "isbn": "9780000000003", "anoPublicacao": 2022}
+{"cliente": "Maria", "produtoId": 1, "largura": 1.20, "altura": 2.00}
 
-### Cadastrar com ISBN repetido (400 Bad Request - regra do service)
-POST http://localhost:8080/livros
+### Listar orçamentos (filtro opcional por cliente)
+GET http://localhost:8080/orcamentos?cliente=maria
+
+### Estoque insuficiente: 1,50 x 1,50 = 2,25 m² de espelho, só há 2 m² (400 Bad Request)
+POST http://localhost:8080/orcamentos
 Content-Type: application/json
 
-{"titulo": "Outro título", "isbn": "9780000000001", "anoPublicacao": 2024}
+{"cliente": "João", "produtoId": 3, "largura": 1.50, "altura": 1.50}
+
+### Produto que não existe (404 Not Found)
+POST http://localhost:8080/orcamentos
+Content-Type: application/json
+
+{"cliente": "João", "produtoId": 99, "largura": 1.00, "altura": 1.00}

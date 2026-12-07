@@ -2,19 +2,32 @@
 
 Projeto de apoio à aula **"Desenvolvimento de API REST com Spring Boot: arquitetura em camadas (model, repository, service e controller) e mapeamento objeto-relacional"**.
 
-Exemplo: catálogo do acervo da biblioteca do campus (cadastrar e listar livros).
+Exemplo: uma **vidraçaria** que controla o **estoque** de vidros e gera **orçamentos** de peças sob medida.
+
+## Domínio
+
+- **Produto** (estoque): nome, preço do m² e quantidade em estoque (m²).
+- **Orçamento**: cliente, produto, largura e altura da peça (m), valor total e data.
+- Relacionamento: muitos orçamentos para um produto (`@ManyToOne`, chave estrangeira `produto_id`).
+
+Regras de negócio (no `OrcamentoService`):
+
+1. área = largura × altura;
+2. não orça se a área for maior que o estoque do produto;
+3. valor total = área × preço do m².
 
 ## Camadas
 
-| Camada | Classe | Responsabilidade |
+| Camada | Classes | Responsabilidade |
 |---|---|---|
-| Model | `model/Livro` | Entidade mapeada para a tabela `livros` (JPA/Hibernate) |
-| Repository | `repository/LivroRepository` | Acesso a dados com Spring Data JPA |
-| Service | `service/LivroService` | Regra de negócio: ISBN não pode repetir |
-| Controller | `controller/LivroController` | Endpoints HTTP em `/livros` |
+| Model | `Produto`, `Orcamento` | Entidades mapeadas para as tabelas `produtos` e `orcamentos` (JPA/Hibernate) |
+| Repository | `ProdutoRepository`, `OrcamentoRepository` | Acesso a dados com Spring Data JPA |
+| Service | `ProdutoService`, `OrcamentoService` | Regras de negócio |
+| Controller | `ProdutoController`, `OrcamentoController` | Endpoints HTTP |
 
 Fluxo: Cliente → Controller → Service → Repository → Banco (PostgreSQL).
 As dependências entre as camadas são injetadas pelo construtor.
+`TratadorDeErros` converte as exceções do service em respostas HTTP (400 e 404).
 
 ## Como rodar
 
@@ -25,11 +38,11 @@ docker compose up -d      # sobe o PostgreSQL e o pgAdmin
 mvn spring-boot:run       # sobe a API
 ```
 
-- API: http://localhost:8080/livros
-- pgAdmin: http://localhost:5050 (servidor "Biblioteca (aula)" já cadastrado; senha do banco: `biblioteca`)
+- API: http://localhost:8080
+- pgAdmin: http://localhost:5050 (servidor "Vidraçaria (aula)" já cadastrado; senha do banco: `vidracaria`)
 - Requisições de exemplo: `requisicoes.http`
 
-A tabela é recriada a cada execução (`ddl-auto=create-drop`) e o `data.sql` carrega 2 livros.
+As tabelas são recriadas a cada execução (`ddl-auto=create-drop`) e o `data.sql` carrega 3 produtos no estoque.
 O SQL gerado pelo Hibernate aparece no console (`spring.jpa.show-sql=true`).
 
 Para parar: `docker compose down` (use `-v` para apagar também os dados).
@@ -47,6 +60,8 @@ O código das camadas é o mesmo nos dois bancos: só muda a configuração.
 
 | Método | URI | Resposta |
 |---|---|---|
-| GET | `/livros` | 200 com a lista de livros |
-| POST | `/livros` | 201 com o livro criado e header `Location` |
-| POST | `/livros` (ISBN repetido) | 400 com `{"erro": "..."}` |
+| GET | `/produtos` | 200 com o estoque |
+| GET | `/orcamentos?cliente=` | 200 com os orçamentos (filtro opcional por cliente) |
+| POST | `/orcamentos` | 201 com o orçamento calculado e header `Location` |
+| POST | `/orcamentos` (sem estoque) | 400 com `{"erro": "..."}` |
+| POST | `/orcamentos` (produto inexistente) | 404 com `{"erro": "..."}` |

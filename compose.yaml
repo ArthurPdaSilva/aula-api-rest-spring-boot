@@ -4,27 +4,27 @@
 services:
   postgres:
     image: postgres:17
-    container_name: biblioteca-postgres
+    container_name: vidracaria-postgres
     environment:
-      POSTGRES_DB: biblioteca
-      POSTGRES_USER: biblioteca
-      POSTGRES_PASSWORD: biblioteca
+      POSTGRES_DB: vidracaria
+      POSTGRES_USER: vidracaria
+      POSTGRES_PASSWORD: vidracaria
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U biblioteca -d biblioteca"]
+      test: ["CMD-SHELL", "pg_isready -U vidracaria -d vidracaria"]
       interval: 5s
       timeout: 3s
       retries: 10
 
   pgadmin:
     image: dpage/pgadmin4
-    container_name: biblioteca-pgadmin
+    container_name: vidracaria-pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: aula@biblioteca.dev
-      PGADMIN_DEFAULT_PASSWORD: biblioteca
+      PGADMIN_DEFAULT_EMAIL: aula@vidracaria.dev
+      PGADMIN_DEFAULT_PASSWORD: vidracaria
       PGADMIN_CONFIG_SERVER_MODE: "False"
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
     ports:
@@ -46,12 +46,12 @@ configs:
       {
         "Servers": {
           "1": {
-            "Name": "Biblioteca (aula)",
+            "Name": "Vidraçaria (aula)",
             "Group": "Servers",
             "Host": "postgres",
             "Port": 5432,
-            "MaintenanceDB": "biblioteca",
-            "Username": "biblioteca",
+            "MaintenanceDB": "vidracaria",
+            "Username": "vidracaria",
             "SSLMode": "prefer"
           }
         }
