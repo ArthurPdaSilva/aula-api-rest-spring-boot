@@ -1,0 +1,19 @@
+meta {
+  name: Create quote
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/quotes
+  body: json
+  auth: none
+}
+
+body:json {
+  {"customer": "Maria", "productId": 1, "width": 1.20, "height": 2.00}
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Insufficient stock (400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/quotes
+  body: json
+  auth: none
+}
+
+body:json {
+  {"customer": "João", "productId": 3, "width": 1.50, "height": 1.50}
+}
+
+assert {
+  res.status: eq 400
+}

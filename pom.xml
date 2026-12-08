@@ -9,9 +9,9 @@
         <relativePath/>
     </parent>
     <groupId>br.edu.ifpb</groupId>
-    <artifactId>vidracaria</artifactId>
+    <artifactId>glass-shop</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>vidracaria</name>
+    <name>glass-shop</name>
     <description>Aula: API REST com Spring Boot - camadas e mapeamento objeto-relacional</description>
     <properties>
         <java.version>21</java.version>

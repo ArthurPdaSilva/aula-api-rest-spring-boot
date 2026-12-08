@@ -1,0 +1,19 @@
+meta {
+  name: Update quote
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/quotes/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {"customer": "Maria", "productId": 2, "width": 1.00, "height": 1.00}
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,12 +1,12 @@
-package br.edu.ifpb.vidracaria;
+package br.edu.ifpb.glassshop;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class VidracariaApplication {
+public class GlassShopApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(VidracariaApplication.class, args);
+        SpringApplication.run(GlassShopApplication.class, args);
     }
 }

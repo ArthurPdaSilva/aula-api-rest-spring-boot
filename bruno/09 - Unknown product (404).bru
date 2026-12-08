@@ -1,0 +1,19 @@
+meta {
+  name: Unknown product (404)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/quotes
+  body: json
+  auth: none
+}
+
+body:json {
+  {"customer": "João", "productId": 99, "width": 1.00, "height": 1.00}
+}
+
+assert {
+  res.status: eq 404
+}

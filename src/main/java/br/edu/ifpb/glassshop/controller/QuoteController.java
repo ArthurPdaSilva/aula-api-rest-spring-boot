@@ -1,8 +1,8 @@
-package br.edu.ifpb.vidracaria.controller;
+package br.edu.ifpb.glassshop.controller;
 
-import br.edu.ifpb.vidracaria.dto.OrcamentoRequest;
-import br.edu.ifpb.vidracaria.model.Orcamento;
-import br.edu.ifpb.vidracaria.service.OrcamentoService;
+import br.edu.ifpb.glassshop.dto.QuoteRequest;
+import br.edu.ifpb.glassshop.model.Quote;
+import br.edu.ifpb.glassshop.service.QuoteService;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
@@ -19,39 +19,39 @@ import org.springframework.web.bind.annotation.RestController;
 // Camada CONTROLLER: recebe a requisição HTTP, chama o service e devolve a resposta.
 // CRUD completo: Create (POST), Read (GET), Update (PUT) e Delete (DELETE).
 @RestController
-@RequestMapping("/orcamentos")
-public class OrcamentoController {
+@RequestMapping("/quotes")
+public class QuoteController {
 
-    private final OrcamentoService service;
+    private final QuoteService service;
 
-    public OrcamentoController(OrcamentoService service) {
+    public QuoteController(QuoteService service) {
         this.service = service;
     }
 
     @GetMapping
-    public List<Orcamento> listar(@RequestParam(required = false) String cliente) {
-        return service.listar(cliente);
+    public List<Quote> findAll(@RequestParam(required = false) String customer) {
+        return service.findAll(customer);
     }
 
     @GetMapping("/{id}")
-    public Orcamento buscar(@PathVariable Long id) {
-        return service.buscar(id);
+    public Quote findById(@PathVariable Long id) {
+        return service.findById(id);
     }
 
     @PostMapping
-    public ResponseEntity<Orcamento> criar(@RequestBody OrcamentoRequest dados) {
-        Orcamento criado = service.criar(dados);
-        return ResponseEntity.created(URI.create("/orcamentos/" + criado.getId())).body(criado);
+    public ResponseEntity<Quote> create(@RequestBody QuoteRequest request) {
+        Quote created = service.create(request);
+        return ResponseEntity.created(URI.create("/quotes/" + created.getId())).body(created);
     }
 
     @PutMapping("/{id}")
-    public Orcamento atualizar(@PathVariable Long id, @RequestBody OrcamentoRequest dados) {
-        return service.atualizar(id, dados);
+    public Quote update(@PathVariable Long id, @RequestBody QuoteRequest request) {
+        return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> excluir(@PathVariable Long id) {
-        service.excluir(id);
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
         return ResponseEntity.noContent().build();
     }
 }
