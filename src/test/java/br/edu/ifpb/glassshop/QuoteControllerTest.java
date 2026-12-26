@@ -96,6 +96,30 @@ class QuoteControllerTest {
     }
 
     @Test
+    void rejectsInvalidFieldsWith400() throws Exception {
+        String[] invalidBodies = {
+                """
+                {"customer": "", "productId": 1, "width": 1.00, "height": 1.00}
+                """,
+                """
+                {"customer": "João", "width": 1.00, "height": 1.00}
+                """,
+                """
+                {"customer": "João", "productId": 1, "width": -1.00, "height": 1.00}
+                """,
+                """
+                {"customer": "João", "productId": 1, "width": 1.00, "height": 0}
+                """
+        };
+        for (String body : invalidBodies) {
+            mvc.perform(post("/quotes").contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isBadRequest());
+            mvc.perform(put("/quotes/1").contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isBadRequest());
+        }
+    }
+
+    @Test
     void unknownProductReturns404() throws Exception {
         mvc.perform(post("/quotes")
                         .contentType(MediaType.APPLICATION_JSON)

@@ -3,6 +3,7 @@ package br.edu.ifpb.glassshop.controller;
 import br.edu.ifpb.glassshop.dto.QuoteRequest;
 import br.edu.ifpb.glassshop.model.Quote;
 import br.edu.ifpb.glassshop.service.QuoteService;
+import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
@@ -39,13 +40,13 @@ public class QuoteController {
     }
 
     @PostMapping
-    public ResponseEntity<Quote> create(@RequestBody QuoteRequest request) {
+    public ResponseEntity<Quote> create(@Valid @RequestBody QuoteRequest request) {
         Quote created = service.create(request);
         return ResponseEntity.created(URI.create("/quotes/" + created.getId())).body(created);
     }
 
     @PutMapping("/{id}")
-    public Quote update(@PathVariable Long id, @RequestBody QuoteRequest request) {
+    public Quote update(@PathVariable Long id, @Valid @RequestBody QuoteRequest request) {
         return service.update(id, request);
     }
 

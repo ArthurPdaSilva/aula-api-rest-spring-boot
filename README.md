@@ -76,4 +76,5 @@ Estoque:
 |---|---|---|
 | GET | `/products` | 200 com o estoque |
 
-Erros: estoque insuficiente → 400; produto ou orçamento inexistente → 404, sempre com `{"error": "..."}`.
+Erros: estoque insuficiente → 400; produto ou orçamento inexistente → 404, os dois com `{"error": "..."}`.
+Campo vazio, nulo ou medida que não seja positiva → 400, pela validação do `QuoteRequest` (Bean Validation).
